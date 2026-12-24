@@ -46,9 +46,9 @@ MODEL_NAMES = {
     "Gemma": "Gemma-2-2B",
 }
 MODEL_BADGE = {
-    "Qwen": ("QW", "#EEF2FF", "#4F46E5"),
-    "DeepSeek": ("DS", "#ECFDF5", "#059669"),
-    "Gemma": ("GM", "#FFFBEB", "#D97706"),
+    "Qwen": ("QW", "linear-gradient(135deg,#6366F1,#4F46E5)", "#EEF2FF", "#4338CA"),
+    "DeepSeek": ("DS", "linear-gradient(135deg,#10B981,#059669)", "#ECFDF5", "#047857"),
+    "Gemma": ("GM", "linear-gradient(135deg,#F59E0B,#D97706)", "#FFFBEB", "#B45309"),
 }
 SCEN_NAMES = {
     "ZeroShot": "Zero-Shot",
@@ -61,25 +61,31 @@ SCENARIOS = {
     "FewShot_5": ("5-Shot", "few_shot_5"),
 }
 
-# Palet modern SaaS (mengikuti referensi desain)
 C = dict(
-    BG="#F8F9FB",
+    BG="#F4F7FB",
     SURFACE="#FFFFFF",
-    INK="#101828",
-    MUTED="#667085",
-    LINE="#EAECF0",
+    INK="#0F172A",
+    MUTED="#64748B",
+    LINE="#E2E8F0",
     PRIMARY="#4F46E5",
     GREEN="#059669",
     GREEN_SOFT="#ECFDF5",
-    GREEN_BORDER="#A7F3D0",
+    GREEN_BORDER="#6EE7B7",
     AMBER="#D97706",
-    AMBER_SOFT="#FFF4E6",
+    AMBER_SOFT="#FEF3C7",
     NEG="#E11D48",
-    NEG_SOFT="#FFF1F2",
+    NEG_SOFT="#FFE4E6",
     CODE="#0F172A",
     CODEFG="#E2E8F0",
 )
-PLOT_COLORS = ["#4F46E5", "#059669", "#F59E0B"]  # Qwen, DeepSeek, Gemma
+PLOT_COLORS = ["#4F46E5", "#10B981", "#F59E0B"]  # Qwen, DeepSeek, Gemma
+
+
+def render_html(raw: str):
+    """Render HTML tanpa indentasi agar Markdown tidak mengubahnya jadi blok kode."""
+    clean = "\n".join(line.lstrip() for line in raw.strip().splitlines())
+    st.markdown(clean, unsafe_allow_html=True)
+
 
 # ----------------------------- prompt --------------------------------------
 FEW_SHOT_3 = """Ulasan: "barangnya bagus banget, saya sangat suka dan puas!"
@@ -201,27 +207,28 @@ st.set_page_config(
 
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 @keyframes growBar {
   from { width: 0%; }
 }
-@keyframes pulseDot {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.35); opacity: 0.7; }
-}
 
 html, body, [class*="css"], .stApp {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
   color: @INK@;
 }
-.stApp { background: @BG@; }
+.stApp {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.08) 0%, transparent 34%),
+    radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.08) 0%, transparent 32%),
+    radial-gradient(circle at 75% 85%, rgba(245, 158, 11, 0.06) 0%, transparent 35%),
+    @BG@;
+}
 
-/* Sembunyikan chrome bawaan Streamlit tapi pertahankan tombol toggle sidebar mobile */
 #MainMenu, footer { visibility: hidden; height: 0; }
 header[data-testid="stHeader"] {
   background: transparent !important;
@@ -230,94 +237,94 @@ header[data-testid="stHeader"] {
 
 .block-container {
   max-width: 1320px;
-  padding-top: 1.2rem !important;
+  padding-top: 1rem !important;
   padding-bottom: 3rem !important;
   padding-left: 2rem !important;
   padding-right: 2rem !important;
 }
 
-/* ---------------- Sidebar SaaS ---------------- */
+/* ---------------- Sidebar Modern Berwarna ---------------- */
 section[data-testid="stSidebar"] {
-  background: @SURFACE@ !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%) !important;
   border-right: 1px solid @LINE@ !important;
-  width: 260px !important;
+  width: 265px !important;
 }
-section[data-testid="stSidebar"] > div {
-  padding-top: 1rem !important;
-}
+section[data-testid="stSidebar"] > div { padding-top: 1rem !important; }
+
 .sb-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 4px 6px 14px;
+  gap: 11px;
+  padding: 6px 6px 14px;
   border-bottom: 1px solid @LINE@;
   margin-bottom: 12px;
 }
 .sb-logo {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: #101828;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #4F46E5 0%, #059669 100%);
   color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 0.95rem;
-  box-shadow: 0 2px 6px rgba(16, 24, 40, 0.16);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
 }
-.sb-title { font-weight: 700; font-size: 0.95rem; line-height: 1.2; color: @INK@; }
-.sb-sub { font-size: 0.75rem; color: @MUTED@; }
+.sb-title { font-weight: 700; font-size: 0.98rem; line-height: 1.2; color: @INK@; }
+.sb-sub { font-size: 0.74rem; color: @MUTED@; font-weight: 500; }
 .sb-group {
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: #98A2B3;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #94A3B8;
   text-transform: uppercase;
   margin: 14px 6px 6px;
 }
 
-/* Tombol navigasi di sidebar */
 section[data-testid="stSidebar"] .stButton > button {
   width: 100%;
   justify-content: flex-start !important;
   text-align: left !important;
-  border-radius: 10px !important;
+  border-radius: 11px !important;
   border: 1px solid transparent !important;
   background: transparent !important;
-  color: #475467 !important;
+  color: #475569 !important;
   font-weight: 500 !important;
-  font-size: 0.875rem !important;
-  padding: 0.5rem 0.75rem !important;
-  transition: all 0.18s ease !important;
-  margin-bottom: 2px !important;
+  font-size: 0.86rem !important;
+  padding: 0.52rem 0.8rem !important;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  margin-bottom: 3px !important;
 }
 section[data-testid="stSidebar"] .stButton > button:hover {
-  background: #F2F4F7 !important;
-  color: @INK@ !important;
-  transform: translateX(2px);
+  background: #EEF2FF !important;
+  color: #4338CA !important;
+  transform: translateX(3px);
 }
 section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
-  background: @AMBER_SOFT@ !important;
+  background: linear-gradient(90deg, #FEF3C7 0%, #FFFBEB 100%) !important;
   color: #B45309 !important;
-  font-weight: 600 !important;
-  border-color: #FDE68A !important;
+  font-weight: 700 !important;
+  border: 1px solid #FDE68A !important;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.14) !important;
 }
+
 .sb-footer {
   margin-top: 18px;
   padding: 12px;
-  background: #F9FAFB;
-  border: 1px solid @LINE@;
-  border-radius: 12px;
+  background: linear-gradient(135deg, #EEF2FF 0%, #ECFDF5 100%);
+  border: 1px solid #C7D2FE;
+  border-radius: 13px;
   display: flex;
   align-items: center;
   gap: 10px;
 }
 .sb-avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: @GREEN@;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #059669, #10B981);
   color: #fff;
   display: flex;
   align-items: center;
@@ -325,60 +332,56 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
   font-weight: 700;
   font-size: 0.8rem;
   flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
 }
 
 /* ---------------- Top Header & Banner ---------------- */
 .topbar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 8px;
   animation: fadeInUp 0.35s ease both;
 }
 .topbar h1 {
-  font-size: 1.55rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
   margin: 0;
-  color: @INK@;
+  background: linear-gradient(90deg, #0F172A 0%, #4F46E5 65%, #059669 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .topbar p {
   font-size: 0.875rem;
   color: @MUTED@;
-  margin: 3px 0 0;
+  margin: 4px 0 0;
 }
 .insight-banner {
-  background: @GREEN_SOFT@;
-  border: 1px solid @GREEN_BORDER@;
-  border-radius: 12px;
-  padding: 12px 16px;
+  background: linear-gradient(90deg, #ECFDF5 0%, #F0FDF4 60%, #EEF2FF 100%);
+  border: 1px solid #6EE7B7;
+  border-radius: 14px;
+  padding: 13px 16px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
-  margin-bottom: 18px;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.08);
   animation: fadeInUp 0.4s ease both;
 }
-.insight-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 240px; }
 .insight-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: @GREEN@;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #10B981, #059669);
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
+  font-size: 1.05rem;
   flex-shrink: 0;
+  box-shadow: 0 3px 8px rgba(5, 150, 105, 0.28);
 }
-.insight-title { font-size: 0.875rem; font-weight: 600; color: #064E3B; }
-.insight-sub { font-size: 0.8rem; color: #047857; margin-top: 1px; }
+.insight-title { font-size: 0.88rem; font-weight: 700; color: #064E3B; }
+.insight-sub { font-size: 0.79rem; color: #047857; margin-top: 2px; }
 
-/* ---------------- KPI Cards ---------------- */
+/* ---------------- KPI Cards Berwarna ---------------- */
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -386,59 +389,109 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
   margin-bottom: 18px;
 }
 .kpi-card {
+  position: relative;
+  overflow: hidden;
   background: @SURFACE@;
   border: 1px solid @LINE@;
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 16px 18px;
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
   animation: fadeInUp 0.45s ease both;
 }
+.kpi-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+}
+.kpi-c1::before { background: linear-gradient(90deg, #6366F1, #818CF8); }
+.kpi-c2::before { background: linear-gradient(90deg, #0EA5E9, #38BDF8); }
+.kpi-c3::before { background: linear-gradient(90deg, #F59E0B, #FBBF24); }
+.kpi-c4::before { background: linear-gradient(90deg, #10B981, #34D399); }
 .kpi-card:nth-child(2) { animation-delay: 0.06s; }
 .kpi-card:nth-child(3) { animation-delay: 0.12s; }
 .kpi-card:nth-child(4) { animation-delay: 0.18s; }
 .kpi-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgba(16, 24, 40, 0.07);
-  border-color: #D0D5DD;
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+  border-color: #CBD5E1;
 }
-.kpi-label { font-size: 0.78rem; font-weight: 500; color: @MUTED@; }
+.kpi-top { display: flex; justify-content: space-between; align-items: center; }
+.kpi-label { font-size: 0.78rem; font-weight: 600; color: @MUTED@; }
+.kpi-badge {
+  width: 28px; height: 28px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; font-weight: 700;
+}
 .kpi-val {
-  font-size: 1.65rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 1.72rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
   color: @INK@;
-  margin: 4px 0 2px;
+  margin: 6px 0 3px;
 }
-.kpi-sub { font-size: 0.76rem; color: @GREEN@; font-weight: 500; }
+.kpi-sub { font-size: 0.76rem; font-weight: 600; }
 
-/* ---------------- SaaS Dashboard Cards ---------------- */
+/* ---------------- Container Card Streamlit ---------------- */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+  background: @SURFACE@ !important;
+  border: 1px solid @LINE@ !important;
+  border-radius: 16px !important;
+  padding: 18px 20px !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease !important;
+  animation: fadeInUp 0.5s ease both;
+}
+div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07) !important;
+  border-color: #CBD5E1 !important;
+}
+
 .saas-card {
   background: @SURFACE@;
   border: 1px solid @LINE@;
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 18px 20px;
-  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
   animation: fadeInUp 0.5s ease both;
-  height: 100%;
 }
 .saas-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 26px rgba(16, 24, 40, 0.06);
-  border-color: #D0D5DD;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
+  border-color: #CBD5E1;
 }
-.card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.card-title { font-size: 0.98rem; font-weight: 600; color: @INK@; margin: 0; }
-.card-sub { font-size: 0.78rem; color: @MUTED@; margin: 2px 0 0; }
 
-/* Tabel Leaderboard & Sumber */
+.card-title { font-size: 1rem; font-weight: 700; color: @INK@; margin: 0; }
+.card-sub { font-size: 0.78rem; color: @MUTED@; margin: 2px 0 10px; }
+
+/* Segmented Pill Toggle untuk Radio Horizontal */
+div[data-testid="stRadio"] > div[role="radiogroup"] {
+  background: #F1F5F9;
+  padding: 3px;
+  border-radius: 10px;
+  display: inline-flex;
+  gap: 2px;
+}
+div[data-testid="stRadio"] label {
+  background: transparent;
+  border-radius: 8px;
+  padding: 4px 10px !important;
+  margin: 0 !important;
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  color: #475569 !important;
+  transition: all 0.15s ease;
+}
+div[data-testid="stRadio"] label:has(input:checked) {
+  background: #FFFFFF !important;
+  color: #4F46E5 !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+}
+div[data-testid="stRadio"] label > div:first-child { display: none !important; }
+
+/* Tabel Leaderboard & Kategori */
 .saas-table {
   width: 100%;
   border-collapse: collapse;
@@ -446,37 +499,35 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
 }
 .saas-table th {
   text-align: left;
-  font-size: 0.73rem;
-  font-weight: 600;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: @MUTED@;
   padding: 8px 6px;
   border-bottom: 1px solid @LINE@;
 }
 .saas-table td {
   padding: 9px 6px;
-  border-bottom: 1px solid #F2F4F7;
+  border-bottom: 1px solid #F1F5F9;
   color: @INK@;
   vertical-align: middle;
   transition: background 0.15s ease;
 }
 .saas-table tr:last-child td { border-bottom: none; }
-.saas-table tbody tr:hover td { background: #F9FAFB; }
+.saas-table tbody tr:hover td { background: #F8FAFC; }
 
-.model-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-weight: 500;
-}
+.model-pill { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
 .model-ico {
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
+  width: 25px;
+  height: 25px;
+  border-radius: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 0.68rem;
   font-weight: 700;
+  color: #fff;
   flex-shrink: 0;
 }
 .dot-live {
@@ -497,32 +548,32 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
 /* Progress Bars Komposisi */
 .comp-row {
   display: grid;
-  grid-template-columns: 165px 1fr 48px;
+  grid-template-columns: 170px 1fr 48px;
   align-items: center;
   gap: 10px;
-  margin-bottom: 11px;
+  margin-bottom: 12px;
   font-size: 0.81rem;
 }
-.comp-label { display: flex; align-items: center; gap: 7px; color: #344054; font-weight: 500; }
+.comp-label { display: flex; align-items: center; gap: 7px; color: #334155; font-weight: 600; }
 .comp-track {
-  height: 9px;
-  background: #F2F4F7;
+  height: 10px;
+  background: #F1F5F9;
   border-radius: 999px;
   overflow: hidden;
 }
 .comp-fill {
   height: 100%;
   border-radius: 999px;
-  animation: growBar 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: growBar 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.comp-pct { text-align: right; font-weight: 600; color: @INK@; }
+.comp-pct { text-align: right; font-weight: 700; color: @INK@; }
 
 .mention-box {
   margin-top: 14px;
-  padding: 11px 13px;
-  background: #F9FAFB;
-  border: 1px solid @LINE@;
-  border-radius: 10px;
+  padding: 12px 14px;
+  background: linear-gradient(90deg, #FFF1F2 0%, #FFFBEB 100%);
+  border: 1px solid #FECDD3;
+  border-radius: 12px;
   display: flex;
   align-items: flex-start;
   gap: 10px;
@@ -532,7 +583,7 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
 .rv-card {
   background: @SURFACE@;
   border: 1px solid @LINE@;
-  border-radius: 14px;
+  border-radius: 15px;
   padding: 16px 18px;
   margin: 10px 0;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -540,7 +591,8 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
 }
 .rv-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(16, 24, 40, 0.05);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+  border-color: #CBD5E1;
 }
 .rv-card .meta {
   display: flex;
@@ -552,8 +604,8 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
   margin-bottom: 8px;
 }
 .rv-card .rv { font-size: 0.96rem; line-height: 1.6; margin: 0 0 12px; color: @INK@; }
-.rv-card mark { background: #FEF08A; color: @INK@; padding: 0 3px; border-radius: 4px; }
-.tag { padding: 3px 10px; border-radius: 999px; font-weight: 600; font-size: 0.74rem; }
+.rv-card mark { background: #FEF08A; color: @INK@; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+.tag { padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 0.74rem; }
 .tag.pos { background: @GREEN_SOFT@; color: @GREEN@; }
 .tag.neg { background: @NEG_SOFT@; color: @NEG@; }
 
@@ -566,39 +618,45 @@ section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
   border-top: 1px dashed @LINE@;
   padding-top: 10px;
 }
-.preds .h { color: @MUTED@; font-weight: 600; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.preds .h { color: @MUTED@; font-weight: 700; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; }
 .chip {
   padding: 4px 8px;
   border-radius: 8px;
   text-align: center;
-  font-weight: 500;
+  font-weight: 600;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.76rem;
 }
 .chip.ok { background: @GREEN_SOFT@; color: @GREEN@; }
 .chip.bad { background: @NEG_SOFT@; color: @NEG@; }
 
-/* Buttons & Code */
-.stButton > button {
-  border-radius: 10px;
-  border: 1px solid @LINE@;
-  background: @SURFACE@;
-  color: @INK@;
-  font-weight: 500;
-  font-size: 0.83rem;
-  transition: all 0.18s ease;
+/* Global Interactive Buttons (non-sidebar) */
+.stButton > button, .stDownloadButton > button, .stLinkButton > a {
+  border-radius: 10px !important;
+  border: 1px solid #CBD5E1 !important;
+  background: #FFFFFF !important;
+  color: #1E293B !important;
+  font-weight: 600 !important;
+  font-size: 0.82rem !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+  transition: all 0.18s ease !important;
 }
-.stButton > button:hover {
-  border-color: #D0D5DD;
-  background: #F9FAFB;
+.stButton > button:hover, .stDownloadButton > button:hover, .stLinkButton > a:hover {
+  border-color: #4F46E5 !important;
+  background: #EEF2FF !important;
+  color: #4338CA !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.14) !important;
 }
+
 div[data-testid="stCodeBlock"] pre { background: @CODE@ !important; border-radius: 12px; }
 div[data-testid="stCodeBlock"] code { color: @CODEFG@ !important; font-family: 'JetBrains Mono', monospace !important; }
-.code-title { font-weight: 600; margin: 18px 0 6px; font-size: 0.95rem; }
+.code-title { font-weight: 700; margin: 18px 0 6px; font-size: 0.95rem; }
 .code-title span {
-  display: inline-block; width: 22px; height: 22px; line-height: 22px;
-  text-align: center; border-radius: 50%; background: @PRIMARY@; color: #fff;
-  font-size: 0.75rem; margin-right: 8px;
+  display: inline-block; width: 23px; height: 23px; line-height: 23px;
+  text-align: center; border-radius: 50%;
+  background: linear-gradient(135deg, #4F46E5, #059669);
+  color: #fff; font-size: 0.75rem; margin-right: 8px;
 }
 .foot {
   color: @MUTED@;
@@ -612,7 +670,6 @@ div[data-testid="stCodeBlock"] code { color: @CODEFG@ !important; font-family: '
   gap: 8px;
 }
 
-/* Responsif Tablet & Mobile */
 @media (max-width: 960px) {
   .block-container { padding-left: 1rem !important; padding-right: 1rem !important; }
   .kpi-grid { grid-template-columns: repeat(2, 1fr); }
@@ -685,8 +742,6 @@ if "show_banner" not in st.session_state:
     st.session_state["show_banner"] = True
 if "q" not in st.session_state:
     st.session_state["q"] = "kecewa"
-if "chart_metric" not in st.session_state:
-    st.session_state["chart_metric"] = "Accuracy"
 
 
 def go(page_name: str):
@@ -695,8 +750,7 @@ def go(page_name: str):
 
 # ----------------------------- interactive SVG chart -----------------------
 def render_interactive_line_chart(metric_mode: str):
-    """Render grafik garis SVG interaktif dengan animasi draw-in & tooltip hover."""
-    x_labels = list(SCEN_NAMES.values())  # Zero-Shot, 3-Shot, 5-Shot
+    x_labels = list(SCEN_NAMES.values())
     series = []
     for (mk, ml), col in zip(MODEL_NAMES.items(), PLOT_COLORS):
         vals = []
@@ -716,27 +770,27 @@ def render_interactive_line_chart(metric_mode: str):
     if y_max <= y_min:
         y_min, y_max = 40, 100
 
-    payload = json.dumps({"labels": x_labels, "series": series, "yMin": y_min, "yMax": y_max, "unit": "%" if metric_mode != "AUC" else " (×100)"})
+    payload = json.dumps({"labels": x_labels, "series": series, "yMin": y_min, "yMax": y_max})
 
     chart_html = f"""
     <!DOCTYPE html>
     <html>
     <head>
     <style>
-      * {{ box-sizing: border-box; font-family: 'Inter', -apple-system, sans-serif; }}
+      * {{ box-sizing: border-box; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }}
       body {{ margin: 0; padding: 0; background: transparent; overflow: hidden; }}
       .wrap {{ position: relative; width: 100%; }}
-      svg {{ width: 100%; height: 240px; overflow: visible; }}
-      .grid-line {{ stroke: #F2F4F7; stroke-width: 1; }}
-      .axis-txt {{ fill: #98A2B3; font-size: 11px; }}
+      svg {{ width: 100%; height: 235px; overflow: visible; }}
+      .grid-line {{ stroke: #F1F5F9; stroke-width: 1.2; }}
+      .axis-txt {{ fill: #64748B; font-size: 11px; font-weight: 500; }}
       .line-path {{
         fill: none;
-        stroke-width: 2.6;
+        stroke-width: 2.8;
         stroke-linecap: round;
         stroke-linejoin: round;
-        stroke-dasharray: 800;
-        stroke-dashoffset: 800;
-        animation: draw 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        stroke-dasharray: 900;
+        stroke-dashoffset: 900;
+        animation: draw 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }}
       @keyframes draw {{ to {{ stroke-dashoffset: 0; }} }}
       .pt {{ cursor: pointer; transition: r 0.15s ease; }}
@@ -748,21 +802,21 @@ def render_interactive_line_chart(metric_mode: str):
         gap: 16px;
         margin-top: 6px;
         font-size: 12px;
-        color: #475467;
+        color: #334155;
       }}
-      .leg-item {{ display: flex; align-items: center; gap: 6px; font-weight: 500; }}
-      .leg-dot {{ width: 9px; height: 9px; border-radius: 3px; }}
+      .leg-item {{ display: flex; align-items: center; gap: 6px; font-weight: 600; }}
+      .leg-dot {{ width: 10px; height: 10px; border-radius: 3px; }}
       .tooltip {{
         position: absolute;
         pointer-events: none;
-        background: #101828;
+        background: #0F172A;
         color: #fff;
-        padding: 8px 11px;
-        border-radius: 9px;
+        padding: 8px 12px;
+        border-radius: 10px;
         font-size: 12px;
-        box-shadow: 0 8px 20px rgba(16, 24, 40, 0.22);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
         opacity: 0;
-        transform: translate(-50%, -110%);
+        transform: translate(-50%, -115%);
         transition: opacity 0.15s ease;
         white-space: nowrap;
         z-index: 10;
@@ -772,7 +826,7 @@ def render_interactive_line_chart(metric_mode: str):
     <body>
       <div class="wrap">
         <div id="tip" class="tooltip"></div>
-        <svg id="chart" viewBox="0 0 520 230"></svg>
+        <svg id="chart" viewBox="0 0 520 225"></svg>
         <div id="legend" class="legend"></div>
       </div>
       <script>
@@ -780,7 +834,7 @@ def render_interactive_line_chart(metric_mode: str):
         const svg = document.getElementById('chart');
         const tip = document.getElementById('tip');
         const leg = document.getElementById('legend');
-        const W = 520, H = 230, padL = 42, padR = 26, padT = 16, padB = 28;
+        const W = 520, H = 225, padL = 42, padR = 26, padT = 16, padB = 28;
         const plotW = W - padL - padR, plotH = H - padT - padB;
         const ns = "http://www.w3.org/2000/svg";
 
@@ -790,7 +844,6 @@ def render_interactive_line_chart(metric_mode: str):
           return node;
         }}
 
-        // Grid Y
         const steps = 4;
         for (let i = 0; i <= steps; i++) {{
           const val = data.yMin + (data.yMax - data.yMin) * (i / steps);
@@ -801,7 +854,6 @@ def render_interactive_line_chart(metric_mode: str):
           svg.appendChild(txt);
         }}
 
-        // Label X
         const xs = data.labels.map((_, i) => padL + (i / (data.labels.length - 1)) * plotW);
         data.labels.forEach((lbl, i) => {{
           const txt = el('text', {{ x: xs[i], y: H - 6, 'text-anchor': 'middle', class: 'axis-txt' }});
@@ -809,7 +861,6 @@ def render_interactive_line_chart(metric_mode: str):
           svg.appendChild(txt);
         }});
 
-        // Series
         data.series.forEach((s) => {{
           const pts = s.values.map((v, i) => {{
             const y = padT + plotH - ((v - data.yMin) / (data.yMax - data.yMin)) * plotH;
@@ -820,11 +871,11 @@ def render_interactive_line_chart(metric_mode: str):
 
           pts.forEach((p, idx) => {{
             const c = el('circle', {{
-              cx: p[0], cy: p[1], r: 4.5,
-              fill: '#fff', stroke: s.color, 'stroke-width': 2.5, class: 'pt'
+              cx: p[0], cy: p[1], r: 4.8,
+              fill: '#fff', stroke: s.color, 'stroke-width': 2.6, class: 'pt'
             }});
-            c.addEventListener('mouseenter', (e) => {{
-              tip.innerHTML = `<strong>${{s.name}}</strong><br>${{data.labels[idx]}}: <b>${{p[2].toFixed(2)}}%</b>`;
+            c.addEventListener('mouseenter', () => {{
+              tip.innerHTML = `<span style="color:${{s.color}};font-weight:700;">●</span> <strong>${{s.name}}</strong><br>${{data.labels[idx]}}: <b>${{p[2].toFixed(2)}}%</b>`;
               const rect = svg.getBoundingClientRect();
               tip.style.left = (p[0] / W * rect.width) + 'px';
               tip.style.top = (p[1] / H * rect.height) + 'px';
@@ -843,22 +894,22 @@ def render_interactive_line_chart(metric_mode: str):
     </body>
     </html>
     """
-    components.html(chart_html, height=275)
+    components.html(chart_html, height=270)
 
 
 # ----------------------------- Sidebar -------------------------------------
 with st.sidebar:
-    st.markdown("""
+    render_html("""
     <div class="sb-brand">
       <div class="sb-logo">SL</div>
       <div>
         <div class="sb-title">SentimenLLM</div>
-        <div class="sb-sub">PRDECT-ID Benchmark</div>
+        <div class="sb-sub">PRDECT-ID Intelligence</div>
       </div>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
-    quick_q = st.text_input("Cari ulasan cepat", placeholder="Ketik kata kunci...", label_visibility="collapsed")
+    quick_q = st.text_input("Cari ulasan cepat", placeholder="🔍 Cari ulasan cepat...", label_visibility="collapsed")
     if quick_q:
         st.session_state["q"] = quick_q
         if st.session_state["page"] != "Cari Ulasan":
@@ -882,7 +933,7 @@ with st.sidebar:
     ]
 
     for grp, items in NAV_GROUPS:
-        st.markdown(f'<div class="sb-group">{grp}</div>', unsafe_allow_html=True)
+        render_html(f'<div class="sb-group">{grp}</div>')
         for key, label in items:
             is_active = st.session_state["page"] == key
             st.button(
@@ -894,15 +945,15 @@ with st.sidebar:
                 use_container_width=True,
             )
 
-    st.markdown(f"""
+    render_html(f"""
     <div class="sb-footer">
       <div class="sb-avatar">ID</div>
       <div>
-        <div style="font-size:0.82rem;font-weight:600;color:#101828;">UMM · PRDECT-ID</div>
-        <div style="font-size:0.72rem;color:#667085;">{len(df)} ulasan · 3 LLM terbuka</div>
+        <div style="font-size:0.82rem;font-weight:700;color:#0F172A;">UMM · PRDECT-ID</div>
+        <div style="font-size:0.72rem;color:#475569;">{len(df)} ulasan · 3 LLM terbuka</div>
       </div>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
 
 # ----------------------------- Top Header & Insight Banner -----------------
@@ -916,22 +967,20 @@ PAGE_SUB = {
     "Contoh Penggunaan": "Panduan penggunaan dashboard, reproduksi Code Ocean, dan cuplikan kode Python.",
 }
 
-h_left, h_right = st.columns([3, 2])
+h_left, h_right = st.columns([3, 1.8], vertical_alignment="center")
 with h_left:
-    st.markdown(f"""
+    render_html(f"""
     <div class="topbar">
-      <div>
-        <h1>{html.escape(st.session_state['page'])}</h1>
-        <p>{PAGE_SUB[st.session_state['page']]}</p>
-      </div>
+      <h1>{html.escape(st.session_state['page'])}</h1>
+      <p>{PAGE_SUB[st.session_state['page']]}</p>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
 with h_right:
     c_dl, c_cap = st.columns([1, 1])
     with c_dl:
         st.download_button(
-            "⬇ Ekspor Rekap CSV",
+            "⬇ Ekspor CSV",
             data=rekap.drop(columns=["CM [[TN,FP],[FN,TP]]"]).to_csv(index=False).encode("utf-8"),
             file_name="rekap_metrik_sentimen_llm.csv",
             mime="text/csv",
@@ -941,30 +990,28 @@ with h_right:
         st.link_button("↗ Code Ocean", CAPSULE_URL, use_container_width=True)
 
 if st.session_state["show_banner"]:
-    b1, b2, b3 = st.columns([7, 1.5, 0.6])
+    b1, b2, b3 = st.columns([7, 1.5, 0.55], vertical_alignment="center")
     with b1:
-        st.markdown(f"""
-        <div class="insight-banner" style="margin-bottom:0;">
-          <div class="insight-left">
-            <div class="insight-icon">✦</div>
-            <div>
-              <div class="insight-title">Insight Utama: {html.escape(best['Model & Skenario'])} mencapai akurasi tertinggi {idn(best['Accuracy'])}%</div>
-              <div class="insight-sub">Gemma-2-2B (2B) tidak berbeda signifikan dari Qwen2.5-7B (7B), sedangkan DeepSeek turun signifikan pada 5-shot.</div>
-            </div>
+        render_html(f"""
+        <div class="insight-banner">
+          <div class="insight-icon">✦</div>
+          <div>
+            <div class="insight-title">Insight Utama: {html.escape(best['Model & Skenario'])} mencapai akurasi tertinggi {idn(best['Accuracy'])}%</div>
+            <div class="insight-sub">Gemma-2-2B (2B) tidak berbeda signifikan dari Qwen2.5-7B (7B), sedangkan DeepSeek turun signifikan pada 5-shot.</div>
           </div>
         </div>
-        """, unsafe_allow_html=True)
+        """)
     with b2:
         st.button("Lihat Detail ↗", key="banner_detail", on_click=go, args=("Performa Model",), use_container_width=True)
     with b3:
         if st.button("✕", key="banner_close", use_container_width=True):
             st.session_state["show_banner"] = False
             st.rerun()
-    st.markdown("<div style='height:14px'></div>", unsafe_allow_html=True)
+    render_html("<div style='height:12px'></div>")
 
 
 # ===========================================================================
-# HALAMAN 1: DASHBOARD (2x2 Grid sesuai referensi)
+# HALAMAN 1: DASHBOARD (2x2 Grid rapi & berwarna)
 # ===========================================================================
 page = st.session_state["page"]
 
@@ -973,232 +1020,239 @@ if page == "Dashboard":
     neg_cnt = int((df["Sentiment"] == "Negative").sum())
     total_pred = f"{len(df) * 9:,}".replace(",", ".")
 
-    st.markdown(f"""
+    render_html(f"""
     <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-label">Total Ulasan Uji</div>
+      <div class="kpi-card kpi-c1">
+        <div class="kpi-top">
+          <span class="kpi-label">Total Ulasan Uji</span>
+          <span class="kpi-badge" style="background:#EEF2FF;color:#4F46E5;">▤</span>
+        </div>
         <div class="kpi-val">{len(df)}</div>
-        <div class="kpi-sub">{pos_cnt} Positif · {neg_cnt} Negatif</div>
+        <div class="kpi-sub" style="color:#4F46E5;">{pos_cnt} Positif · {neg_cnt} Negatif</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Konfigurasi Dievaluasi</div>
+      <div class="kpi-card kpi-c2">
+        <div class="kpi-top">
+          <span class="kpi-label">Konfigurasi Dievaluasi</span>
+          <span class="kpi-badge" style="background:#E0F2FE;color:#0284C7;">◈</span>
+        </div>
         <div class="kpi-val">9</div>
-        <div class="kpi-sub">3 LLM × 3 Skenario Prompt</div>
+        <div class="kpi-sub" style="color:#0284C7;">3 LLM × 3 Skenario Prompt</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Total Prediksi</div>
+      <div class="kpi-card kpi-c3">
+        <div class="kpi-top">
+          <span class="kpi-label">Total Prediksi</span>
+          <span class="kpi-badge" style="background:#FEF3C7;color:#D97706;">⚡</span>
+        </div>
         <div class="kpi-val">{total_pred}</div>
-        <div class="kpi-sub">100% tervalidasi pada PRDECT-ID</div>
+        <div class="kpi-sub" style="color:#D97706;">Tervalidasi pada PRDECT-ID</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Akurasi Tertinggi</div>
+      <div class="kpi-card kpi-c4">
+        <div class="kpi-top">
+          <span class="kpi-label">Akurasi Tertinggi</span>
+          <span class="kpi-badge" style="background:#ECFDF5;color:#059669;">★</span>
+        </div>
         <div class="kpi-val">{idn(best['Accuracy'])}%</div>
-        <div class="kpi-sub">{html.escape(best['Model & Skenario'])}</div>
+        <div class="kpi-sub" style="color:#059669;">{html.escape(best['Model & Skenario'])}</div>
       </div>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
-    # Baris 1 Grid: Grafik Tren (Kiri) & Leaderboard (Kanan)
-    row1_l, row1_r = st.columns([1.08, 1], gap="medium")
+    # Baris 1 Grid
+    row1_l, row1_r = st.columns([1.05, 1], gap="medium")
 
     with row1_l:
-        st.markdown('<div class="saas-card">', unsafe_allow_html=True)
-        ch_l, ch_r = st.columns([1.4, 1.2])
-        with ch_l:
-            st.markdown("""
-            <div class="card-head" style="margin-bottom:4px;">
-              <div>
+        with st.container(border=True):
+            ch_l, ch_r = st.columns([1.3, 1.2], vertical_alignment="center")
+            with ch_l:
+                render_html("""
                 <div class="card-title">Performa Model per Skenario</div>
                 <div class="card-sub">Perbandingan Zero-Shot, 3-Shot, dan 5-Shot</div>
-              </div>
-            </div>
-            """, unsafe_allow_html=True)
-        with ch_r:
-            m_choice = st.radio(
-                "Metrik",
-                ["Accuracy", "Macro-F1", "AUC"],
-                horizontal=True,
-                label_visibility="collapsed",
-                key="dash_metric_radio",
-            )
-        render_interactive_line_chart(m_choice)
-        st.markdown("</div>", unsafe_allow_html=True)
+                """)
+            with ch_r:
+                m_choice = st.radio(
+                    "Metrik",
+                    ["Accuracy", "Macro-F1", "AUC"],
+                    horizontal=True,
+                    label_visibility="collapsed",
+                    key="dash_metric_radio",
+                )
+            render_interactive_line_chart(m_choice)
 
     with row1_r:
-        top6 = rekap.sort_values("Accuracy", ascending=False).head(6).reset_index(drop=True)
-        rows_html = ""
-        for idx, r in top6.iterrows():
-            exp = r["Model & Skenario"]
-            mkey = next((k for k, v in MODEL_NAMES.items() if exp.startswith(v)), "Qwen")
-            code, bg, fg = MODEL_BADGE[mkey]
-            f1_val = float(r["F1 (macro)"])
-            dot_col = "#10B981" if f1_val >= 85 else ("#F59E0B" if f1_val >= 75 else "#EF4444")
-            rows_html += f"""
-            <tr>
-              <td style="color:#667085;font-weight:600;">{idx + 1}</td>
-              <td>
-                <div class="model-pill">
-                  <span class="model-ico" style="background:{bg};color:{fg};">{code}</span>
-                  <span>{html.escape(exp)}</span>
-                </div>
-              </td>
-              <td style="font-weight:600;">{idn(r['Accuracy'])}%</td>
-              <td><span class="dot-live" style="background:{dot_col};"></span>{idn(f1_val, 1)}%</td>
-              <td style="font-weight:600;">{idn(r['AUC'], 3)}</td>
-            </tr>
-            """
-        st.markdown(f"""
-        <div class="saas-card">
-          <div class="card-head">
-            <div>
-              <div class="card-title">Leaderboard Performa Model</div>
-              <div class="card-sub">Peringkat teratas berdasarkan akurasi klasifikasi</div>
-            </div>
-          </div>
-          <table class="saas-table">
-            <thead>
-              <tr><th>#</th><th>Model & Skenario</th><th>Accuracy</th><th>Macro-F1</th><th>AUC</th></tr>
-            </thead>
-            <tbody>{rows_html}</tbody>
-          </table>
-        </div>
-        """, unsafe_allow_html=True)
-        st.button("Lihat semua leaderboard ›", key="dash_to_perf", on_click=go, args=("Performa Model",))
+        with st.container(border=True):
+            lb_h, lb_b = st.columns([2, 1], vertical_alignment="center")
+            with lb_h:
+                render_html("""
+                <div class="card-title">Leaderboard Performa Model</div>
+                <div class="card-sub">Peringkat teratas berdasarkan akurasi klasifikasi</div>
+                """)
+            with lb_b:
+                st.button("Semua ›", key="dash_to_perf", on_click=go, args=("Performa Model",), use_container_width=True)
 
-    st.markdown("<div style='height:14px'></div>", unsafe_allow_html=True)
+            top6 = rekap.sort_values("Accuracy", ascending=False).head(6).reset_index(drop=True)
+            rows_html = ""
+            for idx, r in top6.iterrows():
+                exp = r["Model & Skenario"]
+                mkey = next((k for k, v in MODEL_NAMES.items() if exp.startswith(v)), "Qwen")
+                code, grad, _, _ = MODEL_BADGE[mkey]
+                f1_val = float(r["F1 (macro)"])
+                dot_col = "#10B981" if f1_val >= 85 else ("#F59E0B" if f1_val >= 75 else "#EF4444")
+                rows_html += f"""
+                <tr>
+                  <td style="color:#64748B;font-weight:700;">{idx + 1}</td>
+                  <td>
+                    <div class="model-pill">
+                      <span class="model-ico" style="background:{grad};">{code}</span>
+                      <span>{html.escape(exp)}</span>
+                    </div>
+                  </td>
+                  <td style="font-weight:700;color:#0F172A;">{idn(r['Accuracy'])}%</td>
+                  <td><span class="dot-live" style="background:{dot_col};"></span>{idn(f1_val, 1)}%</td>
+                  <td style="font-weight:600;color:#475569;">{idn(r['AUC'], 3)}</td>
+                </tr>
+                """
+            render_html(f"""
+            <table class="saas-table">
+              <thead>
+                <tr><th>#</th><th>Model & Skenario</th><th>Accuracy</th><th>Macro-F1</th><th>AUC</th></tr>
+              </thead>
+              <tbody>{rows_html}</tbody>
+            </table>
+            """)
 
-    # Baris 2 Grid: Kategori Produk (Kiri) & Komposisi Konsistensi (Kanan)
-    row2_l, row2_r = st.columns([1.08, 1], gap="medium")
+    render_html("<div style='height:14px'></div>")
+
+    # Baris 2 Grid
+    row2_l, row2_r = st.columns([1.05, 1], gap="medium")
 
     with row2_l:
-        best_m, best_s = exp_key[best["Model & Skenario"]]
-        top_cats = df["Category"].value_counts().head(6).index.tolist()
-        cat_rows = ""
-        for cat in top_cats:
-            sub = df[df["Category"] == cat]
-            acc_cat = (sub[f"{best_m}_Pred_{best_s}"] == sub["Sentiment"]).mean() * 100
-            pos_ratio = (sub["Sentiment"] == "Positive").mean() * 100
-            if pos_ratio >= 58:
-                cls_lbl, cls_bg, cls_fg = "Positif Dominan", "#ECFDF5", "#059669"
-            elif pos_ratio <= 42:
-                cls_lbl, cls_bg, cls_fg = "Negatif Dominan", "#FFF1F2", "#E11D48"
-            else:
-                cls_lbl, cls_bg, cls_fg = "Seimbang", "#EFF6FF", "#2563EB"
-            cat_rows += f"""
-            <tr>
-              <td style="font-weight:500;">{html.escape(str(cat))}</td>
-              <td>{len(sub)} ulasan</td>
-              <td style="font-weight:600;">{idn(acc_cat, 1)}%</td>
-              <td><span class="cls-pill" style="background:{cls_bg};color:{cls_fg};">{cls_lbl}</span></td>
-            </tr>
-            """
-        st.markdown(f"""
-        <div class="saas-card">
-          <div class="card-head">
-            <div>
-              <div class="card-title">Performa per Kategori Produk</div>
-              <div class="card-sub">Akurasi {html.escape(best['Model & Skenario'])} pada 6 kategori terbanyak</div>
-            </div>
-          </div>
-          <table class="saas-table">
-            <thead>
-              <tr><th>Kategori</th><th>Jumlah</th><th>Akurasi</th><th>Distribusi</th></tr>
-            </thead>
-            <tbody>{cat_rows}</tbody>
-          </table>
-        </div>
-        """, unsafe_allow_html=True)
+        with st.container(border=True):
+            render_html(f"""
+            <div class="card-title">Performa per Kategori Produk</div>
+            <div class="card-sub">Akurasi {html.escape(best['Model & Skenario'])} pada 6 kategori terbanyak</div>
+            """)
+            best_m, best_s = exp_key[best["Model & Skenario"]]
+            top_cats = df["Category"].value_counts().head(6).index.tolist()
+            cat_rows = ""
+            for cat in top_cats:
+                sub = df[df["Category"] == cat]
+                acc_cat = (sub[f"{best_m}_Pred_{best_s}"] == sub["Sentiment"]).mean() * 100
+                pos_ratio = (sub["Sentiment"] == "Positive").mean() * 100
+                if pos_ratio >= 58:
+                    cls_lbl, cls_bg, cls_fg = "Positif Dominan", "#ECFDF5", "#059669"
+                elif pos_ratio <= 42:
+                    cls_lbl, cls_bg, cls_fg = "Negatif Dominan", "#FFE4E6", "#E11D48"
+                else:
+                    cls_lbl, cls_bg, cls_fg = "Seimbang", "#EEF2FF", "#4F46E5"
+                cat_rows += f"""
+                <tr>
+                  <td style="font-weight:600;">{html.escape(str(cat))}</td>
+                  <td style="color:#64748B;">{len(sub)} ulasan</td>
+                  <td style="font-weight:700;">{idn(acc_cat, 1)}%</td>
+                  <td><span class="cls-pill" style="background:{cls_bg};color:{cls_fg};">{cls_lbl}</span></td>
+                </tr>
+                """
+            render_html(f"""
+            <table class="saas-table">
+              <thead>
+                <tr><th>Kategori</th><th>Jumlah</th><th>Akurasi</th><th>Distribusi</th></tr>
+              </thead>
+              <tbody>{cat_rows}</tbody>
+            </table>
+            """)
 
     with row2_r:
-        cols_pred = [f"{m}_Pred_{s}" for m in MODEL_NAMES for s in SCEN_NAMES]
-        correct_counts = df.apply(lambda r: sum(r[c] == r["Sentiment"] for c in cols_pred), axis=1)
-        buckets = [
-            ("Sepakat Benar (9/9)", int((correct_counts == 9).sum()), "#6366F1"),
-            ("Mayoritas Benar (6–8/9)", int(((correct_counts >= 6) & (correct_counts <= 8)).sum()), "#10B981"),
-            ("Terbelah (4–5/9)", int(((correct_counts >= 4) & (correct_counts <= 5)).sum()), "#F59E0B"),
-            ("Mayoritas Salah (1–3/9)", int(((correct_counts >= 1) & (correct_counts <= 3)).sum()), "#EC4899"),
-            ("Semua Salah (0/9)", int((correct_counts == 0).sum()), "#94A3B8"),
-        ]
-        bars_html = ""
-        for lbl, cnt, col in buckets:
-            pct = cnt / len(df) * 100
-            bars_html += f"""
-            <div class="comp-row">
-              <div class="comp-label"><span class="dot-live" style="background:{col};margin-right:2px;"></span>{lbl}</div>
-              <div class="comp-track"><div class="comp-fill" style="width:{pct:.1f}%;background:{col};"></div></div>
-              <div class="comp-pct">{idn(pct, 0)}%</div>
-            </div>
-            """
+        with st.container(border=True):
+            kh, kb = st.columns([2, 1], vertical_alignment="center")
+            with kh:
+                render_html("""
+                <div class="card-title">Komposisi Konsistensi Prediksi</div>
+                <div class="card-sub">Tingkat kesepakatan benar dari 9 konfigurasi</div>
+                """)
+            with kb:
+                st.button("Telusuri ›", key="dash_to_search", on_click=go, args=("Cari Ulasan",), use_container_width=True)
 
-        hard_row = df[correct_counts <= 3].iloc[0] if (correct_counts <= 3).any() else df.iloc[0]
-        snippet = html.escape(str(hard_row["Customer Review"])[:105]) + "..."
-        st.markdown(f"""
-        <div class="saas-card">
-          <div class="card-head">
-            <div>
-              <div class="card-title">Komposisi Konsistensi Prediksi</div>
-              <div class="card-sub">Tingkat kesepakatan benar dari 9 konfigurasi pada 500 ulasan</div>
+            cols_pred = [f"{m}_Pred_{s}" for m in MODEL_NAMES for s in SCEN_NAMES]
+            correct_counts = df.apply(lambda r: sum(r[c] == r["Sentiment"] for c in cols_pred), axis=1)
+            buckets = [
+                ("Sepakat Benar (9/9)", int((correct_counts == 9).sum()), "linear-gradient(90deg,#6366F1,#4F46E5)", "#4F46E5"),
+                ("Mayoritas Benar (6–8/9)", int(((correct_counts >= 6) & (correct_counts <= 8)).sum()), "linear-gradient(90deg,#34D399,#059669)", "#059669"),
+                ("Terbelah (4–5/9)", int(((correct_counts >= 4) & (correct_counts <= 5)).sum()), "linear-gradient(90deg,#FBBF24,#D97706)", "#D97706"),
+                ("Mayoritas Salah (1–3/9)", int(((correct_counts >= 1) & (correct_counts <= 3)).sum()), "linear-gradient(90deg,#F472B6,#E11D48)", "#E11D48"),
+                ("Semua Salah (0/9)", int((correct_counts == 0).sum()), "#94A3B8", "#64748B"),
+            ]
+            bars_html = ""
+            for lbl, cnt, grad, dot_c in buckets:
+                pct = cnt / len(df) * 100
+                bars_html += f"""
+                <div class="comp-row">
+                  <div class="comp-label"><span class="dot-live" style="background:{dot_c};margin-right:2px;"></span>{lbl}</div>
+                  <div class="comp-track"><div class="comp-fill" style="width:{pct:.1f}%;background:{grad};"></div></div>
+                  <div class="comp-pct">{idn(pct, 0)}%</div>
+                </div>
+                """
+
+            hard_row = df[correct_counts <= 3].iloc[0] if (correct_counts <= 3).any() else df.iloc[0]
+            snippet = html.escape(str(hard_row["Customer Review"])[:100]) + "..."
+            render_html(f"""
+            {bars_html}
+            <div class="mention-box">
+              <span class="model-ico" style="background:linear-gradient(135deg,#F43F5E,#E11D48);">!</span>
+              <div>
+                <div style="font-size:0.78rem;font-weight:700;color:#9F1239;">Contoh Kasus Sulit ({html.escape(str(hard_row['Category']))} · {hard_row['Sentiment']})</div>
+                <div style="font-size:0.77rem;color:#475569;margin-top:2px;">“{snippet}”</div>
+              </div>
             </div>
-          </div>
-          {bars_html}
-          <div class="mention-box">
-            <span class="model-ico" style="background:#FFF1F2;color:#E11D48;">!</span>
-            <div>
-              <div style="font-size:0.77rem;font-weight:600;color:#101828;">Contoh Kasus Sulit ({html.escape(str(hard_row['Category']))} · {hard_row['Sentiment']})</div>
-              <div style="font-size:0.76rem;color:#667085;margin-top:2px;">“{snippet}”</div>
-            </div>
-          </div>
-        </div>
-        """, unsafe_allow_html=True)
-        st.button("Telusuri ulasan sulit ›", key="dash_to_search", on_click=go, args=("Cari Ulasan",))
+            """)
 
 
 # ===========================================================================
 # HALAMAN 2: RINGKASAN EKSEKUTIF
 # ===========================================================================
 elif page == "Ringkasan Eksekutif":
-    st.markdown("""
+    render_html("""
     <div class="saas-card" style="margin-bottom:16px;">
       <div class="card-title" style="font-size:1.05rem;">Ringkasan Eksperimen SentimenLLM · PRDECT-ID</div>
-      <p style="color:#475467;font-size:0.9rem;line-height:1.65;margin-top:8px;">
+      <p style="color:#475569;font-size:0.9rem;line-height:1.65;margin-top:8px;">
         Penelitian ini mengevaluasi tiga Large Language Model (LLM) terbuka — <b>Qwen2.5-7B</b>,
         <b>DeepSeek-R1-Distill-7B</b>, dan <b>Gemma-2-2B</b> — tanpa proses fine-tuning pada <b>500 ulasan uji</b>
         e-commerce Indonesia (dataset PRDECT-ID). Setiap model diuji dengan tiga skenario prompt:
         <i>Zero-Shot</i>, <i>3-Shot</i>, dan <i>5-Shot</i>, menghasilkan total <b>4.500 prediksi</b>.
       </p>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     c1, c2, c3 = st.columns(3, gap="medium")
     for col, (mkey, ml) in zip([c1, c2, c3], MODEL_NAMES.items()):
         sub = rekap[rekap["Model & Skenario"].str.startswith(ml)]
         top_m = sub.sort_values("Accuracy", ascending=False).iloc[0]
-        code, bg, fg = MODEL_BADGE[mkey]
-        col.markdown(f"""
-        <div class="saas-card">
-          <div class="model-pill" style="margin-bottom:10px;">
-            <span class="model-ico" style="background:{bg};color:{fg};">{code}</span>
-            <span style="font-weight:700;font-size:0.95rem;">{ml}</span>
-          </div>
-          <div style="font-size:1.65rem;font-weight:700;color:#101828;">{idn(top_m['Accuracy'])}%</div>
-          <div style="font-size:0.8rem;color:#667085;margin-bottom:10px;">Terbaik pada {top_m['Model & Skenario'].split(' - ')[1]}</div>
-          <div style="font-size:0.8rem;color:#344054;border-top:1px solid #F2F4F7;padding-top:8px;">
-            Macro-F1: <b>{idn(top_m['F1 (macro)'], 2)}%</b> · AUC: <b>{idn(top_m['AUC'], 4)}</b>
-          </div>
-        </div>
-        """, unsafe_allow_html=True)
+        code, grad, _, fg = MODEL_BADGE[mkey]
+        with col:
+            render_html(f"""
+            <div class="saas-card">
+              <div class="model-pill" style="margin-bottom:10px;">
+                <span class="model-ico" style="background:{grad};">{code}</span>
+                <span style="font-weight:700;font-size:0.95rem;">{ml}</span>
+              </div>
+              <div style="font-size:1.7rem;font-weight:800;color:#0F172A;">{idn(top_m['Accuracy'])}%</div>
+              <div style="font-size:0.8rem;color:{fg};font-weight:600;margin-bottom:10px;">Terbaik pada {top_m['Model & Skenario'].split(' - ')[1]}</div>
+              <div style="font-size:0.8rem;color:#334155;border-top:1px solid #F1F5F9;padding-top:8px;">
+                Macro-F1: <b>{idn(top_m['F1 (macro)'], 2)}%</b> · AUC: <b>{idn(top_m['AUC'], 4)}</b>
+              </div>
+            </div>
+            """)
 
-    st.markdown("<div style='height:14px'></div>", unsafe_allow_html=True)
-    st.markdown("""
+    render_html("<div style='height:14px'></div>")
+    render_html("""
     <div class="saas-card">
       <div class="card-title">Poin Temuan Statistik</div>
-      <ul style="color:#475467;font-size:0.88rem;line-height:1.75;margin:10px 0 0;padding-left:18px;">
+      <ul style="color:#475569;font-size:0.88rem;line-height:1.75;margin:10px 0 0;padding-left:18px;">
         <li><b>Qwen2.5-7B</b> mencatat akurasi tertinggi secara numerik, namun selisihnya dengan <b>Gemma-2-2B</b> (yang berukuran 3,5× lebih kecil) tidak signifikan secara statistik pada uji McNemar.</li>
         <li><b>Few-shot tidak selalu unggul:</b> penambahan contoh hingga 5-shot justru menurunkan performa <b>DeepSeek-R1-Distill-7B</b> secara signifikan (p Bonferroni &lt; 0,0028).</li>
         <li>Output <code>Unknown</code> (format jawaban di luar "Positive"/"Negative") dihitung sebagai prediksi salah dalam perhitungan akurasi dan Macro-F1.</li>
       </ul>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
 
 # ===========================================================================
@@ -1212,29 +1266,30 @@ elif page == "Skenario Prompt":
         "FewShot_5": ("5-Shot", "5 contoh", "Instruksi ditambah 5 contoh berlabel (3 Positive, 2 Negative)."),
     }
     for skey, (sl, jml, ket_) in URAIAN.items():
-        st.markdown(f"""
+        render_html(f"""
         <div class="saas-card" style="margin:12px 0 8px;">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
             <span class="tag pos">{sl}</span>
-            <span style="font-size:0.8rem;color:#667085;font-weight:500;">{jml}</span>
+            <span style="font-size:0.8rem;color:#64748B;font-weight:600;">{jml}</span>
           </div>
-          <div style="font-size:0.9rem;color:#344054;">{ket_}</div>
+          <div style="font-size:0.9rem;color:#334155;">{ket_}</div>
         </div>
-        """, unsafe_allow_html=True)
+        """)
         cm_ = st.columns(3, gap="medium")
         for col, (mkey, ml) in zip(cm_, MODEL_NAMES.items()):
             r = rekap[rekap["Model & Skenario"] == f"{ml} - {sl}"].iloc[0]
-            code, bg, fg = MODEL_BADGE[mkey]
-            col.markdown(f"""
-            <div class="kpi-card" style="padding:14px 16px;">
-              <div class="model-pill" style="margin-bottom:6px;">
-                <span class="model-ico" style="background:{bg};color:{fg};">{code}</span>
-                <span style="font-size:0.82rem;">{ml}</span>
-              </div>
-              <div class="kpi-val" style="font-size:1.45rem;">{idn(r['Accuracy'])}%</div>
-              <div class="kpi-sub" style="color:#667085;">Macro-F1 {idn(r['F1 (macro)'], 2)}%</div>
-            </div>
-            """, unsafe_allow_html=True)
+            code, grad, _, _ = MODEL_BADGE[mkey]
+            with col:
+                render_html(f"""
+                <div class="kpi-card" style="padding:14px 16px;">
+                  <div class="model-pill" style="margin-bottom:6px;">
+                    <span class="model-ico" style="background:{grad};">{code}</span>
+                    <span style="font-size:0.82rem;">{ml}</span>
+                  </div>
+                  <div class="kpi-val" style="font-size:1.45rem;">{idn(r['Accuracy'])}%</div>
+                  <div class="kpi-sub" style="color:#64748B;">Macro-F1 {idn(r['F1 (macro)'], 2)}%</div>
+                </div>
+                """)
         with st.expander(f"Lihat template prompt {sl}"):
             st.code(build_prompt(ulasan.strip().lower(), SCENARIOS[skey][1]), language="text", wrap_lines=True)
 
@@ -1273,7 +1328,7 @@ elif page == "Cari Ulasan":
 
     hasil = df[mask]
     ket = f'untuk “{html.escape(q)}”' if q else ""
-    st.markdown(f"**{len(hasil)} ulasan ditemukan** {ket}", unsafe_allow_html=True)
+    st.markdown(f"**{len(hasil)} ulasan ditemukan** {ket}")
 
     pat = re.compile(re.escape(html.escape(q)), re.I) if q else None
     for _, row in hasil.head(batas).iterrows():
@@ -1285,7 +1340,7 @@ elif page == "Cari Ulasan":
             f'<div class="h" style="text-align:center">{sl}</div>' for sl in SCEN_NAMES.values()
         )
         for m, ml in MODEL_NAMES.items():
-            grid += f"<div style='font-weight:500'>{ml}</div>"
+            grid += f"<div style='font-weight:600'>{ml}</div>"
             for s in SCEN_NAMES:
                 pred, prob = row[f"{m}_Pred_{s}"], row[f"{m}_Prob_{s}"]
                 ok = pred == row["Sentiment"]
@@ -1295,7 +1350,7 @@ elif page == "Cari Ulasan":
                     conf = prob if pred == "Positive" else 1 - prob
                     isi = f"{pred[:3]} {idn(conf, 2)}"
                 grid += f'<div class="chip {"ok" if ok else "bad"}">{"✓" if ok else "✗"} {isi}</div>'
-        st.markdown(f"""
+        render_html(f"""
         <div class="rv-card">
           <div class="meta">
             <span class="tag {tag}">{row['Sentiment']}</span>
@@ -1306,7 +1361,7 @@ elif page == "Cari Ulasan":
           <p class="rv">{teks}</p>
           <div class="preds">{grid}</div>
         </div>
-        """, unsafe_allow_html=True)
+        """)
     if len(hasil) > batas:
         st.caption(f"Menampilkan {batas} dari {len(hasil)} hasil.")
 
@@ -1315,20 +1370,21 @@ elif page == "Cari Ulasan":
 # HALAMAN 5: PERFORMA MODEL
 # ===========================================================================
 elif page == "Performa Model":
-    st.markdown('<div class="saas-card" style="margin-bottom:16px;"><div class="card-title">Rekapitulasi Metrik Evaluasi (500 Ulasan)</div>', unsafe_allow_html=True)
-    tab = rekap.drop(columns=["CM [[TN,FP],[FN,TP]]"]).set_index("Model & Skenario")
-    st.dataframe(
-        tab.style.format({
-            "Accuracy": "{:.2f}",
-            "Precision (macro)": "{:.2f}",
-            "Recall (macro)": "{:.2f}",
-            "F1 (macro)": "{:.2f}",
-            "AUC": "{:.4f}",
-        }).highlight_max(subset=["Accuracy", "F1 (macro)", "AUC"], color=C["GREEN_SOFT"]),
-        use_container_width=True,
-    )
-    st.markdown("</div>", unsafe_allow_html=True)
+    with st.container(border=True):
+        render_html('<div class="card-title" style="margin-bottom:8px;">Rekapitulasi Metrik Evaluasi (500 Ulasan)</div>')
+        tab = rekap.drop(columns=["CM [[TN,FP],[FN,TP]]"]).set_index("Model & Skenario")
+        st.dataframe(
+            tab.style.format({
+                "Accuracy": "{:.2f}",
+                "Precision (macro)": "{:.2f}",
+                "Recall (macro)": "{:.2f}",
+                "F1 (macro)": "{:.2f}",
+                "AUC": "{:.4f}",
+            }).highlight_max(subset=["Accuracy", "F1 (macro)", "AUC"], color=C["GREEN_SOFT"]),
+            use_container_width=True,
+        )
 
+    render_html("<div style='height:12px'></div>")
     metrik = st.radio(
         "Pilih Metrik Grafik Bootstrap CI 95%",
         ["Accuracy", "MacroF1"],
@@ -1362,7 +1418,7 @@ elif page == "Performa Model":
         m, s = exp_key[pilih]
         cm = confusion_matrix(y_true, df[f"{m}_Pred_{s}"], labels=LABELS)
         fig, ax = plt.subplots(figsize=(4.4, 3.5))
-        sns.heatmap(cm, annot=True, fmt="d", cmap=sns.light_palette(C["GREEN"], as_cmap=True), cbar=False, ax=ax,
+        sns.heatmap(cm, annot=True, fmt="d", cmap=sns.light_palette(C["PRIMARY"], as_cmap=True), cbar=False, ax=ax,
                     xticklabels=LABELS, yticklabels=LABELS, linewidths=2, linecolor=C["SURFACE"])
         ax.set_xlabel("Predicted")
         ax.set_ylabel("True")
@@ -1391,15 +1447,15 @@ elif page == "Performa Model":
 # HALAMAN 6: UJI STATISTIK
 # ===========================================================================
 elif page == "Uji Statistik":
-    st.markdown("""
+    render_html("""
     <div class="saas-card" style="margin-bottom:16px;">
       <div class="card-title">Uji McNemar Exact + Koreksi Bonferroni</div>
-      <p style="color:#475467;font-size:0.88rem;margin:6px 0 0;">
+      <p style="color:#475569;font-size:0.88rem;margin:6px 0 0;">
         Membandingkan dua konfigurasi pada ulasan yang sama. Dengan 18 perbandingan berpasangan,
         ambang signifikansi dikoreksi Bonferroni menjadi <b>α = 0,05 / 18 ≈ 0,0028</b>.
       </p>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     sig_col = [c for c in mc.columns if c.startswith("Signifikan")][0]
     hanya = st.checkbox("Tampilkan hanya perbandingan yang signifikan")
@@ -1417,13 +1473,13 @@ elif page == "Uji Statistik":
 # HALAMAN 7: CONTOH PENGGUNAAN
 # ===========================================================================
 elif page == "Contoh Penggunaan":
-    st.markdown('<div class="code-title"><span>1</span>Cari ulasan di dashboard</div>', unsafe_allow_html=True)
+    render_html('<div class="code-title"><span>1</span>Cari ulasan di dashboard</div>')
     st.markdown("Buka menu **Cari Ulasan** di sidebar, ketik kata kunci (atau klik chip contoh), lalu atur filter label atau kategori.")
 
-    st.markdown('<div class="code-title"><span>2</span>Reproduksi hasil di Code Ocean (CPU)</div>', unsafe_allow_html=True)
+    render_html('<div class="code-title"><span>2</span>Reproduksi hasil di Code Ocean (CPU)</div>')
     st.code("bash code/run        # evaluasi dari prediksi tersimpan, hasil di /results", language="bash")
 
-    st.markdown('<div class="code-title"><span>3</span>Jalankan ulang inferensi model (butuh GPU)</div>', unsafe_allow_html=True)
+    render_html('<div class="code-title"><span>3</span>Jalankan ulang inferensi model (butuh GPU)</div>')
     st.code(
         "export HF_TOKEN=hf_xxx\n"
         "python code/main.py --mode inference --models Gemma --limit 20\n"
@@ -1431,7 +1487,7 @@ elif page == "Contoh Penggunaan":
         language="bash",
     )
 
-    st.markdown('<div class="code-title"><span>4</span>Baca prediksi dengan Python</div>', unsafe_allow_html=True)
+    render_html('<div class="code-title"><span>4</span>Baca prediksi dengan Python</div>')
     st.code(
         '''import pandas as pd
 from sklearn.metrics import accuracy_score, f1_score
@@ -1448,8 +1504,7 @@ for m in ["Qwen", "DeepSeek", "Gemma"]:
         language="python",
     )
 
-st.markdown(
+render_html(
     f'<div class="foot"><span>Fatimatus Zahroh · Intan Dwi Safrida · Agus Eko Minarno — Universitas Muhammadiyah Malang</span>'
-    f'<a href="{CAPSULE_URL}" target="_blank" style="color:{C["PRIMARY"]};text-decoration:none;font-weight:500;">Capsule Code Ocean ↗</a></div>',
-    unsafe_allow_html=True,
+    f'<a href="{CAPSULE_URL}" target="_blank" style="color:{C["PRIMARY"]};text-decoration:none;font-weight:600;">Capsule Code Ocean ↗</a></div>'
 )
